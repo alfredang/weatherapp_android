@@ -21,10 +21,16 @@ view — behind a clean Material bottom navigation.
   label with a matching Material icon (day/night aware).
 - 🕐 **Live local time** — a running clock for the loaded place, in its own time zone.
 - 🌍 **World Time** — a world-clock tab with live times for your chosen cities
-  (add/remove, day/night icons, UTC-offset vs your device), persisted across launches.
+  (add/remove, UTC-offset vs your device), each with its **current temperature and condition**
+  (sunny, cloudy, rainy…), persisted across launches. Add
+  **any city in the world**: pick from a popular list or search by name (e.g. Chongqing, Ipoh)
+  and the city's time zone is looked up via Open-Meteo geocoding.
 - 🗺️ **Location on a map** — the resolved place is dropped as a marker on an osmdroid
   (OpenStreetMap) map.
-- 🧭 **Material bottom navigation** — Weather, World Time, Feedback (→ WhatsApp), and About.
+- 📍 **Nearby** — a Google Map centred on your current location (with a locate-me button),
+  filtered to nearby **eateries**, **tourist attractions** or **train stations**. Tap a place
+  for walking directions in Google Maps.
+- 🧭 **Material bottom navigation** — Weather, World Time, Nearby, Feedback (→ WhatsApp), and About.
 - 🌦️ **Weather-concept theme** — a dynamic sky-gradient background that matches the current
   condition (clear/cloudy/rain/snow/storm, day and night variants).
 
@@ -33,7 +39,7 @@ view — behind a clean Material bottom navigation.
 | Layer | Choice |
 |-------|--------|
 | UI | Jetpack Compose (Material 3), min SDK 26 / target SDK 36 |
-| Map | [osmdroid](https://github.com/osmdroid/osmdroid) (OpenStreetMap, no API key) |
+| Map | [osmdroid](https://github.com/osmdroid/osmdroid) (OpenStreetMap, no API key) on the Weather tab; [maps-compose](https://github.com/googlemaps/android-maps-compose) (Google Maps SDK) on the Nearby tab |
 | Location | `LocationManagerCompat` + platform `Geocoder` |
 | Networking | `HttpURLConnection` + `org.json` (no extra deps) |
 | Data source | [Open-Meteo](https://open-meteo.com) geocoding + forecast APIs (no key required) |
@@ -44,6 +50,8 @@ view — behind a clean Material bottom navigation.
 # Debug build
 ./gradlew :app:assembleDebug
 
+# The Nearby tab needs a Google Maps SDK key in local.properties (not committed):
+#   MAPS_API_KEY=...
 # Release AAB (needs keystore.properties + the upload keystore, not committed)
 ./gradlew :app:bundleRelease
 ```
@@ -54,6 +62,7 @@ Open in Android Studio and run on any device/emulator with API 26+.
 
 Weather and geocoding data © [Open-Meteo.com](https://open-meteo.com), licensed under CC BY 4.0.
 Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+Nearby map and places © Google.
 
 ## Acknowledgements
 

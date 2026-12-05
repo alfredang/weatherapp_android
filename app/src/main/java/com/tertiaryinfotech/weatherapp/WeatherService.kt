@@ -28,22 +28,26 @@ object WeatherService {
         }
     }
 
-    suspend fun geocode(query: String): GeoPlace {
-        val q = URLEncoder.encode(query, "UTF-8")
-        val json = fetchJson("$GEOCODING_URL?name=$q&count=1&language=en&format=json")
-        val results = json.optJSONArray("results")
+    suspend fun geocode(query: String): GeoPlace =
+        searchPlaces(query, count = 1).firstOrNull()
             ?: throw WeatherException("We couldn't find that place. Try another city or town.")
-        if (results.length() == 0) {
-            throw WeatherException("We couldn't find that place. Try another city or town.")
+
+    /** Up to [count] places matching [query] (may be empty). */
+    suspend fun searchPlaces(query: String, count: Int = 10): List<GeoPlace> {
+        val q = URLEncoder.encode(query, "UTF-8")
+        val json = fetchJson("$GEOCODING_URL?name=$q&count=$count&language=en&format=json")
+        val results = json.optJSONArray("results") ?: return emptyList()
+        return (0 until results.length()).map { i ->
+            val r = results.getJSONObject(i)
+            GeoPlace(
+                name = r.getString("name"),
+                latitude = r.getDouble("latitude"),
+                longitude = r.getDouble("longitude"),
+                country = r.optString("country").ifEmpty { null },
+                admin1 = r.optString("admin1").ifEmpty { null },
+                timezone = r.optString("timezone").ifEmpty { null },
+            )
         }
-        val r = results.getJSONObject(0)
-        return GeoPlace(
-            name = r.getString("name"),
-            latitude = r.getDouble("latitude"),
-            longitude = r.getDouble("longitude"),
-            country = r.optString("country").ifEmpty { null },
-            admin1 = r.optString("admin1").ifEmpty { null },
-        )
     }
 
     suspend fun currentWeather(place: GeoPlace): WeatherResult {

@@ -69,12 +69,6 @@ import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.roundToInt
 
-private fun hasLocationPermission(context: Context): Boolean =
-    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
-        PackageManager.PERMISSION_GRANTED ||
-    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
-        PackageManager.PERMISSION_GRANTED
-
 @Composable
 fun WeatherScreen(vm: WeatherViewModel = viewModel()) {
     val context = LocalContext.current

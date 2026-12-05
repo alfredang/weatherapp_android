@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.4] — 2026-12-06 · versionCode 3
+
+### Added
+- New Nearby tab: a Google Map centred on your current location with nearby eateries, tourist attractions and train stations. Tap a place for walking directions
+- World Time shows each city's temperature and whether it is sunny, cloudy or rainy
+- World Time: add any city in the world. Search by name (e.g. Chongqing, Ipoh) and its time zone is found for you
+- More Chinese cities in the quick list: Beijing, Chongqing, Guangzhou, Shenzhen, Chengdu
+
+### Play submission
+- Production track. versionCode 2 (city search only) was submitted earlier on 2026-12-06 and replaced the same day by versionCode 3.
+
 ## [1.0] — 2026-07-03 · versionCode 1
 
 ### Added

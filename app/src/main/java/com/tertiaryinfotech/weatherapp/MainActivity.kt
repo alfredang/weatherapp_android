@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.WbCloudy
 import androidx.compose.material3.Icon
@@ -45,6 +46,7 @@ private fun RootScreen() {
     val tabs = listOf(
         TabSpec("Weather", Icons.Filled.WbCloudy),
         TabSpec("World Time", Icons.Filled.Public),
+        TabSpec("Nearby", Icons.Filled.Map),
         TabSpec("Feedback", Icons.AutoMirrored.Filled.Chat),
         TabSpec("About", Icons.Filled.Info),
     )
@@ -66,7 +68,8 @@ private fun RootScreen() {
             when (tab) {
                 0 -> WeatherScreen()
                 1 -> WorldClockScreen()
-                2 -> FeedbackScreen()
+                2 -> NearbyScreen()
+                3 -> FeedbackScreen()
                 else -> AboutScreen()
             }
         }

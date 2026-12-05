@@ -22,6 +22,7 @@ data class GeoPlace(
     val longitude: Double,
     val country: String?,
     val admin1: String?,
+    val timezone: String? = null,   // IANA id, e.g. "Asia/Shanghai"
 ) {
     val displaySubtitle: String
         get() = listOfNotNull(admin1, country).joinToString(", ")

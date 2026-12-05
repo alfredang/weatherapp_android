@@ -48,8 +48,9 @@ fun AboutScreen() {
                     Text("Tertiary Weather", fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     Text(
                         "Search any city — or use your current location — to see live " +
-                            "weather, local time, and the place on a map. Includes a World " +
-                            "Time tab with live clocks for your favourite cities.",
+                            "weather, local time, and the place on a map. World Time shows the time " +
+                            "and weather in cities you choose, and Nearby maps eateries, tourist " +
+                            "attractions and train stations around you.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp,
                     )
                 }
@@ -81,6 +82,7 @@ fun AboutScreen() {
                         Spacer(Modifier.width(8.dp))
                         Text("open-meteo.com", textDecoration = TextDecoration.Underline)
                     }
+                    Text("Maps and nearby places by Google Maps", fontSize = 14.sp)
                 }
             }
             Card {
