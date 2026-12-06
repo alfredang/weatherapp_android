@@ -107,7 +107,12 @@ fun WeatherScreen(vm: WeatherViewModel = viewModel()) {
     val result = (state as? WeatherUiState.Loaded)?.result
     // Light/dark follows the app theme (light blue / dark blue), like every other tab.
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val sky = Brush.verticalGradient(skyColors(result?.current?.weatherCode, isDay = !dark))
+    // Dark: always deep navy (the app's dark blue). Grey "overcast night" tones sat
+    // too close to the navy cards and washed them out.
+    val sky = Brush.verticalGradient(
+        if (dark) listOf(Color(0xFF070F26), Color(0xFF0E1B3B))
+        else skyColors(result?.current?.weatherCode, isDay = true),
+    )
 
     Box(Modifier.fillMaxSize().background(sky)) {
         Column(
@@ -265,6 +270,7 @@ private fun ErrorCard(message: String) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
     ) {
         Row(Modifier.padding(18.dp), verticalAlignment = Alignment.Top) {
@@ -294,6 +300,7 @@ private fun WeatherCard(result: WeatherResult) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

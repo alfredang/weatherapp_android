@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.2] — 2026-12-06 · versionCode 8
+
+### Changed
+- Better contrast in Dark: deep navy background with lighter, outlined cards and brighter secondary text
+- Choose Light, Dark or System in About. Light is the default
+
+### Play submission
+- Production track, submitted 2026-12-06.
+
 ## [1.6.1] — 2026-12-06 · versionCode 7
 
 ### Added

@@ -24,6 +24,7 @@ private val LightColors = lightColorScheme(
     onSecondaryContainer = Color(0xFF0B2A5C),
     // Secondary text: darker than Material's default grey, readable on white cards.
     onSurfaceVariant = Color(0xFF45526A),
+    outlineVariant = Color(0x0F1A4066),   // hairline card edge in Light
     background = Color(0xFFE2EFFF),
     surface = Color(0xFFE2EFFF),       // top app bars sit on the page colour
     surfaceVariant = Color(0xFFE2EFFF),
@@ -42,7 +43,8 @@ private val DarkColors = darkColorScheme(
     secondaryContainer = Color(0xFF2A4C8C),
     onSecondaryContainer = Color(0xFFD8E7FD),
     // Secondary text: brighter than Material's default, readable on navy cards.
-    onSurfaceVariant = Color(0xFFC6D4EB),
+    onSurfaceVariant = Color(0xFFD5DFF2),
+    outlineVariant = Color(0x29B3D9FF),   // soft light-blue card edge in Dark
     background = Color(0xFF0B1733),
     surface = Color(0xFF0B1733),
     surfaceVariant = Color(0xFF1C3160),
@@ -50,7 +52,7 @@ private val DarkColors = darkColorScheme(
     surfaceContainerLow = Color(0xFF122244),
     surfaceContainer = Color(0xFF16284D),
     surfaceContainerHigh = Color(0xFF1A2D55),
-    surfaceContainerHighest = Color(0xFF1C3160),
+    surfaceContainerHighest = Color(0xFF1E3461),   // cards: lighter than the page
 )
 
 /** The user's theme choice. Light is the default. */
