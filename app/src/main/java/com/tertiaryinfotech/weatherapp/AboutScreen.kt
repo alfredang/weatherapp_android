@@ -53,9 +53,10 @@ fun AboutScreen() {
                     Text("Tertiary Weather", fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     Text(
                         "Search any city — or use your current location — to see live " +
-                            "weather, local time, and the place on a map. World Time shows the time " +
-                            "and weather in cities you choose, and Nearby maps eateries, tourist " +
-                            "attractions and train stations around you.",
+                            "weather and local time. World Time shows the time and weather in " +
+                            "cities you choose, and Nearby finds eateries, tourist attractions and " +
+                            "train stations around you or in any city you search, with Earth view " +
+                            "and Street View.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp,
                     )
                 }

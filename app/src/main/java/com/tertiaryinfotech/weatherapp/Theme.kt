@@ -22,6 +22,8 @@ private val LightColors = lightColorScheme(
     onPrimaryContainer = Color(0xFF0B2A5C),
     secondaryContainer = Color(0xFFC9DEFC),   // selected tab / segment: blue, not lilac
     onSecondaryContainer = Color(0xFF0B2A5C),
+    // Secondary text: darker than Material's default grey, readable on white cards.
+    onSurfaceVariant = Color(0xFF45526A),
     background = Color(0xFFE2EFFF),
     surface = Color(0xFFE2EFFF),       // top app bars sit on the page colour
     surfaceVariant = Color(0xFFE2EFFF),
@@ -39,6 +41,8 @@ private val DarkColors = darkColorScheme(
     onPrimaryContainer = Color(0xFFD8E7FD),
     secondaryContainer = Color(0xFF2A4C8C),
     onSecondaryContainer = Color(0xFFD8E7FD),
+    // Secondary text: brighter than Material's default, readable on navy cards.
+    onSurfaceVariant = Color(0xFFC6D4EB),
     background = Color(0xFF0B1733),
     surface = Color(0xFF0B1733),
     surfaceVariant = Color(0xFF1C3160),

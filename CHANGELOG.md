@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.6.1] — 2026-12-06 · versionCode 7
+
+### Added
+- Travelling? Search any city, area or address in Nearby to find eateries, attractions and train stations there
+
+### Play submission
+- Production track, submitted 2026-12-06.
+
+## [1.6] — 2026-12-06 · versionCode 6
+
+### Added
+- Nearby: Earth view (satellite imagery with road names) and Street View for any place or where you are
+- Nearby finds you with a fresh GPS fix and opens at street level, so street and road names show
+
+### Changed
+- Weather cards are solid white (dark blue in Dark) for clearer reading; the map below the weather is gone
+- Stronger secondary text in Light and Dark
+
+### Play submission
+- Production track, submitted 2026-12-06.
+
 ## [1.5.1] — 2026-12-06 · versionCode 5
 
 ### Fixed

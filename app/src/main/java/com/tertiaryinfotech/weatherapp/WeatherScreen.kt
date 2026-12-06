@@ -67,15 +67,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
-import org.osmdroid.config.Configuration
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory
-import org.osmdroid.util.GeoPoint
-import org.osmdroid.views.MapView
-import org.osmdroid.views.overlay.Marker
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -150,10 +144,7 @@ fun WeatherScreen(vm: WeatherViewModel = viewModel()) {
                     contentAlignment = Alignment.Center,
                 ) { CircularProgressIndicator(color = Color.White) }
                 is WeatherUiState.Failed -> ErrorCard(s.message)
-                is WeatherUiState.Loaded -> {
-                    WeatherCard(s.result)
-                    LocationMap(s.result)
-                }
+                is WeatherUiState.Loaded -> WeatherCard(s.result)
             }
             }
         }
@@ -236,7 +227,7 @@ private fun SearchField(
         },
         shape = RoundedCornerShape(18.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.92f),
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         ),
         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
@@ -260,8 +251,8 @@ private fun IdleHint() {
             tint = Color.White, modifier = Modifier.size(52.dp),
         )
         Text(
-            "Search for a place — or tap the location icon — to see its weather, " +
-                "local time, and map.",
+            "Search for a place — or tap the location icon — to see its weather " +
+                "and local time.",
             color = Color.White.copy(alpha = 0.9f),
             textAlign = TextAlign.Center,
         )
@@ -273,7 +264,8 @@ private fun ErrorCard(message: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.92f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
     ) {
         Row(Modifier.padding(18.dp), verticalAlignment = Alignment.Top) {
             Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = Color(0xFFE65100))
@@ -301,7 +293,8 @@ private fun WeatherCard(result: WeatherResult) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.92f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.Top) {
@@ -366,37 +359,5 @@ private fun Metric(icon: androidx.compose.ui.graphics.vector.ImageVector,
             modifier = Modifier.size(20.dp))
         Text(value, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
         Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
-    }
-}
-
-@Composable
-private fun LocationMap(result: WeatherResult) {
-    val context = LocalContext.current
-    Card(
-        modifier = Modifier.fillMaxWidth().height(280.dp),
-        shape = RoundedCornerShape(18.dp),
-    ) {
-        AndroidView(
-            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)),
-            factory = { ctx ->
-                Configuration.getInstance().userAgentValue = ctx.packageName
-                MapView(ctx).apply {
-                    setTileSource(TileSourceFactory.MAPNIK)
-                    setMultiTouchControls(true)
-                    controller.setZoom(11.0)
-                }
-            },
-            update = { map ->
-                val point = GeoPoint(result.place.latitude, result.place.longitude)
-                map.controller.setCenter(point)
-                map.overlays.removeAll { it is Marker }
-                map.overlays.add(Marker(map).apply {
-                    position = point
-                    title = result.place.name
-                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-                })
-                map.invalidate()
-            },
-        )
     }
 }

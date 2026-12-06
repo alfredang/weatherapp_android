@@ -26,8 +26,8 @@ android {
         applicationId = "com.tertiaryinfotech.tertiaryweatherapp"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.5.1"
+        versionCode = 7
+        versionName = "1.6.1"
         vectorDrawables { useSupportLibrary = true }
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
@@ -82,7 +82,6 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.extended)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.osmdroid.android)
     implementation(libs.maps.compose)
     implementation(libs.play.services.maps)
     // play-services-maps pulls in Fragment 1.0; registerForActivityResult needs >= 1.3.0.
