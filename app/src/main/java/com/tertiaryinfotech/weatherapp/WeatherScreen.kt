@@ -5,7 +5,21 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +30,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -106,17 +119,13 @@ fun WeatherScreen(vm: WeatherViewModel = viewModel()) {
         Column(
             Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .statusBarsPadding()
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .verticalScroll(rememberScrollState()),
         ) {
-            Text(
-                "Weather",
-                color = Color.White,
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold,
-            )
+            HeroBanner("Weather")
+            Column(
+                Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
 
             SearchField(
                 query = query,
@@ -146,6 +155,55 @@ fun WeatherScreen(vm: WeatherViewModel = viewModel()) {
                     LocationMap(s.result)
                 }
             }
+            }
+        }
+    }
+}
+
+/**
+ * Colourful city-skyline illustration (sun, clouds, buildings) in place of a plain
+ * title. It runs under the status bar and scrolls with the content.
+ * Source art: art/hero_city.svg in the iOS repo (shared by both apps).
+ */
+@Composable
+private fun HeroBanner(title: String) {
+    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val textShadow = Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 2f), 8f)
+    val today = remember { SimpleDateFormat("EEEE, d MMMM", Locale.ENGLISH).format(Date()) }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(top + 190.dp)
+            .shadow(8.dp, shape)
+            .clip(shape),
+    ) {
+        Image(
+            painter = painterResource(R.drawable.hero_city),
+            contentDescription = null,
+            modifier = Modifier.matchParentSize(),
+            contentScale = ContentScale.Crop,
+            alignment = Alignment.BottomCenter,
+        )
+        // Dim the daytime art a little in dark mode.
+        if (dark) Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = 0.28f)))
+        Column(Modifier.padding(start = 20.dp, top = top + 10.dp)) {
+            Text(
+                title,
+                modifier = Modifier.semantics { heading() },
+                style = TextStyle(
+                    color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold,
+                    shadow = textShadow,
+                ),
+            )
+            Text(
+                today,
+                style = TextStyle(
+                    color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                    shadow = textShadow,
+                ),
+            )
         }
     }
 }

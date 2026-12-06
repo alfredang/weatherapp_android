@@ -19,11 +19,15 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -37,6 +41,7 @@ private const val DATA_SOURCE_URL = "https://open-meteo.com"
 @Composable
 fun AboutScreen() {
     val uri = LocalUriHandler.current
+    val context = LocalContext.current
     Scaffold(topBar = { TopAppBar(title = { Text("About") }) }) { p ->
         Column(
             Modifier.fillMaxSize().padding(p).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -53,6 +58,20 @@ fun AboutScreen() {
                             "attractions and train stations around you.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp,
                     )
+                }
+            }
+            Text("APPEARANCE", fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Card {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(16.dp)) {
+                    Appearance.entries.forEachIndexed { i, option ->
+                        SegmentedButton(
+                            selected = AppearanceStore.current == option,
+                            onClick = { AppearanceStore.set(context, option) },
+                            shape = SegmentedButtonDefaults.itemShape(i, Appearance.entries.size),
+                            label = { Text(option.title) },
+                        )
+                    }
                 }
             }
             Text("DEVELOPER", fontSize = 12.sp, fontWeight = FontWeight.SemiBold,

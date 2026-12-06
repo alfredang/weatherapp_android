@@ -33,6 +33,10 @@ view — behind a clean Material bottom navigation.
 - 🧭 **Material bottom navigation** — Weather, World Time, Nearby, Feedback (→ WhatsApp), and About.
 - 🌦️ **Weather-concept theme** — a dynamic sky-gradient background that matches the current
   condition (clear/cloudy/rain/snow/storm, day and night variants).
+- 🏙️ **Hero banner** — a colourful city-view illustration (sun, clouds, skyline) heads the
+  Weather tab (`res/drawable-nodpi/hero_city.png`, source art in the iOS repo's `art/`).
+- 🌓 **Light / Dark / System theme** — chosen in About, Light by default (SharedPreferences
+  `settings/appearance`); the status-bar icons follow the choice.
 
 ## Tech Stack
 

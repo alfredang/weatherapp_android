@@ -347,7 +347,7 @@ private fun WorldClockRow(
 }
 
 private fun timeText(nowMillis: Long, tz: TimeZone): String =
-    SimpleDateFormat("h:mm:ss a", Locale.ENGLISH)
+    SimpleDateFormat("h:mm a", Locale.ENGLISH)
         .apply { timeZone = tz }.format(Date(nowMillis))
 
 private fun dayText(nowMillis: Long, tz: TimeZone): String =

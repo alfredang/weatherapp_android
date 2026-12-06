@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5] — 2026-12-06 · versionCode 4
+
+### Added
+- New colourful city-view banner with sun and clouds at the top of the Weather tab
+- Choose a Light, Dark or System theme in About. Light is the default
+
+### Changed
+- World Time clocks show hours and minutes only
+
+### Play submission
+- Production track, submitted 2026-12-06.
+
 ## [1.4] — 2026-12-06 · versionCode 3
 
 ### Added
