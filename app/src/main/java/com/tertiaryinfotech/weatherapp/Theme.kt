@@ -13,13 +13,23 @@ import androidx.compose.ui.graphics.Color
 
 private val SkyBlue = Color(0xFF2E7CF0)
 
+// Light blue pages / white cards in Light; dark blue pages / navy cards in Dark
+// (same palette as the iOS app). Cards use surfaceContainerHighest.
 private val LightColors = lightColorScheme(
     primary = SkyBlue,
     onPrimary = Color.White,
     primaryContainer = Color(0xFFD8E7FD),
     onPrimaryContainer = Color(0xFF0B2A5C),
-    surface = Color(0xFFF7F9FC),
-    background = Color(0xFFF2F5FA),
+    secondaryContainer = Color(0xFFC9DEFC),   // selected tab / segment: blue, not lilac
+    onSecondaryContainer = Color(0xFF0B2A5C),
+    background = Color(0xFFE2EFFF),
+    surface = Color(0xFFE2EFFF),       // top app bars sit on the page colour
+    surfaceVariant = Color(0xFFE2EFFF),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color.White,
+    surfaceContainer = Color.White,
+    surfaceContainerHigh = Color.White,
+    surfaceContainerHighest = Color.White,
 )
 
 private val DarkColors = darkColorScheme(
@@ -27,8 +37,16 @@ private val DarkColors = darkColorScheme(
     onPrimary = Color(0xFF0B2A5C),
     primaryContainer = Color(0xFF1E4380),
     onPrimaryContainer = Color(0xFFD8E7FD),
-    surface = Color(0xFF14161B),
-    background = Color(0xFF0F1115),
+    secondaryContainer = Color(0xFF2A4C8C),
+    onSecondaryContainer = Color(0xFFD8E7FD),
+    background = Color(0xFF0B1733),
+    surface = Color(0xFF0B1733),
+    surfaceVariant = Color(0xFF1C3160),
+    surfaceContainerLowest = Color(0xFF0B1733),
+    surfaceContainerLow = Color(0xFF122244),
+    surfaceContainer = Color(0xFF16284D),
+    surfaceContainerHigh = Color(0xFF1A2D55),
+    surfaceContainerHighest = Color(0xFF1C3160),
 )
 
 /** The user's theme choice. Light is the default. */

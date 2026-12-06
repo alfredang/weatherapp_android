@@ -32,11 +32,14 @@ view — behind a clean Material bottom navigation.
   for walking directions in Google Maps.
 - 🧭 **Material bottom navigation** — Weather, World Time, Nearby, Feedback (→ WhatsApp), and About.
 - 🌦️ **Weather-concept theme** — a dynamic sky-gradient background that matches the current
-  condition (clear/cloudy/rain/snow/storm, day and night variants).
+  condition (clear/cloudy/rain/snow/storm), using the day palette in Light and the night
+  palette in Dark.
 - 🏙️ **Hero banner** — a colourful city-view illustration (sun, clouds, skyline) heads the
   Weather tab (`res/drawable-nodpi/hero_city.png`, source art in the iOS repo's `art/`).
 - 🌓 **Light / Dark / System theme** — chosen in About, Light by default (SharedPreferences
-  `settings/appearance`); the status-bar icons follow the choice.
+  `settings/appearance`); every screen follows it — light blue (`#E2EFFF`) pages with white
+  cards in Light, dark blue (`#0B1733`) pages with navy cards in Dark (`Theme.kt` colour
+  schemes) — and the status-bar icons follow the choice.
 
 ## Tech Stack
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.1] — 2026-12-06 · versionCode 5
+
+### Fixed
+- Every screen follows your theme: light blue in Light, dark blue in Dark
+- The Weather sky now matches your theme instead of the time of day at the searched place
+- Selected tabs and buttons are blue instead of lilac
+
+### Play submission
+- Production track, submitted 2026-12-06.
+
 ## [1.5] — 2026-12-06 · versionCode 4
 
 ### Added

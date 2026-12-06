@@ -111,9 +111,9 @@ fun WeatherScreen(vm: WeatherViewModel = viewModel()) {
     }
 
     val result = (state as? WeatherUiState.Loaded)?.result
-    val sky = Brush.verticalGradient(
-        skyColors(result?.current?.weatherCode, result?.current?.isDay ?: true)
-    )
+    // Light/dark follows the app theme (light blue / dark blue), like every other tab.
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val sky = Brush.verticalGradient(skyColors(result?.current?.weatherCode, isDay = !dark))
 
     Box(Modifier.fillMaxSize().background(sky)) {
         Column(
@@ -236,8 +236,8 @@ private fun SearchField(
         },
         shape = RoundedCornerShape(18.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            unfocusedContainerColor = Color.White.copy(alpha = 0.92f),
-            focusedContainerColor = Color.White,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.92f),
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         ),
         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
             imeAction = androidx.compose.ui.text.input.ImeAction.Search
@@ -273,12 +273,12 @@ private fun ErrorCard(message: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.92f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.92f)),
     ) {
         Row(Modifier.padding(18.dp), verticalAlignment = Alignment.Top) {
             Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = Color(0xFFE65100))
             Spacer(Modifier.width(12.dp))
-            Text(message, color = Color.Black)
+            Text(message, color = MaterialTheme.colorScheme.onSurface)
         }
     }
 }
@@ -301,16 +301,16 @@ private fun WeatherCard(result: WeatherResult) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.90f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.92f)),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f)) {
                     Text(result.place.name, fontSize = 24.sp, fontWeight = FontWeight.Bold,
-                        color = Color.Black)
+                        color = MaterialTheme.colorScheme.onSurface)
                     val sub = result.place.displaySubtitle
                     if (sub.isNotEmpty()) {
-                        Text(sub, color = Color.DarkGray, fontSize = 14.sp)
+                        Text(sub, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
                     }
                 }
                 Icon(
@@ -322,19 +322,19 @@ private fun WeatherCard(result: WeatherResult) {
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     "${result.current.temperature.roundToInt()}${result.units.temperature}",
-                    fontSize = 58.sp, fontWeight = FontWeight.Light, color = Color.Black,
+                    fontSize = 58.sp, fontWeight = FontWeight.Light, color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(result.condition.label, fontWeight = FontWeight.SemiBold,
-                    color = Color.DarkGray, modifier = Modifier.padding(bottom = 10.dp))
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 10.dp))
             }
 
             result.timeZone?.let { tz ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Schedule, contentDescription = "Local time",
-                        tint = Color.DarkGray, modifier = Modifier.size(16.dp))
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(localTimeText(nowMillis, tz), color = Color.DarkGray, fontSize = 14.sp)
+                    Text(localTimeText(nowMillis, tz), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
                 }
             }
 
@@ -364,8 +364,8 @@ private fun Metric(icon: androidx.compose.ui.graphics.vector.ImageVector,
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(20.dp))
-        Text(value, fontWeight = FontWeight.SemiBold, color = Color.Black, fontSize = 14.sp)
-        Text(label, color = Color.DarkGray, fontSize = 12.sp)
+        Text(value, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
     }
 }
 
